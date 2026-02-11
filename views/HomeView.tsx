@@ -64,6 +64,15 @@ const HomeView: React.FC<HomeViewProps> = ({ onOpenSupport, tasks, onToggleTask,
   };
 
   const playVoiceCue = async (text: string) => {
+    // Fallback to Web Speech API for reliability
+    const speakFallback = () => {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.8; // Calmly and slowly
+        window.speechSynthesis.speak(utterance);
+      }
+    };
+
     try {
       if (!audioContextRef.current) {
         audioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 24000 });
@@ -71,7 +80,7 @@ const HomeView: React.FC<HomeViewProps> = ({ onOpenSupport, tasks, onToggleTask,
       
       const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash-preview-tts",
+        model: "gemini-1.5-flash",
         contents: [{ parts: [{ text: `Say calmly and slowly: ${text}` }] }],
         config: {
           responseModalities: [Modality.AUDIO],
@@ -91,9 +100,12 @@ const HomeView: React.FC<HomeViewProps> = ({ onOpenSupport, tasks, onToggleTask,
         source.buffer = audioBuffer;
         source.connect(audioContextRef.current.destination);
         source.start();
+      } else {
+        speakFallback();
       }
     } catch (error) {
-      console.error("TTS failed", error);
+      console.error("AI TTS failed, falling back to Web Speech API", error);
+      speakFallback();
     }
   };
 

@@ -29,7 +29,7 @@ const JournalView: React.FC<JournalViewProps> = ({ onDone }) => {
     try {
       const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
       const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
+        model: "gemini-1.5-flash",
         contents: `I just wrote this in my journal: "${entry}". I am feeling ${getMoodLabel(sliderVal)} (score ${sliderVal}/100). Please give me a very short (max 2 sentences) empathetic insight or encouraging advice for my day.`,
         config: {
           systemInstruction: "You are an empathetic student counselor. Your responses are warm, supportive, and very brief.",

@@ -32,7 +32,7 @@ const PulseView: React.FC<PulseViewProps> = ({ subjects, setSubjects }) => {
       const context = subjects.map(s => `${s.name}: ${s.status} (${s.progress}%)`).join(', ');
       
       const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
+        model: "gemini-1.5-flash",
         contents: `My current academic profile is: ${context}. Based on these statuses (Steady, Rising, Needs Focus), describe the "Trajectory" of my academic journey. Is it an upward trend, a stabilizing phase, or a critical pivot point? Be inspiring and concise (under 50 words).`,
         config: {
           systemInstruction: "You are an AI data analyst specialized in student performance. You interpret data trends with empathy and strategic foresight.",
@@ -53,7 +53,7 @@ const PulseView: React.FC<PulseViewProps> = ({ subjects, setSubjects }) => {
     try {
       const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
       const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
+        model: "gemini-1.5-flash",
         contents: `I am currently taking ${subject.name} (${subject.course}). My status is "${subject.status}" and my progress is ${subject.progress}%. Based on this, give me one specific piece of actionable academic advice to improve or maintain my performance. Be very concise.`,
         config: {
           systemInstruction: "You are an expert academic advisor. Provide high-impact, short, actionable tips.",
