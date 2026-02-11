@@ -46,7 +46,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({ goals, setGoals }) => {
       const goalsSummary = goals.map(g => `- [${g.timeframe}] ${g.text} (${g.progress}% done)`).join('\n');
       
       const response = await ai.models.generateContent({
-        model: "gemini-3-flash-preview",
+        model: "gemini-1.5-flash",
         contents: `I have the following academic goals:\n${goalsSummary}\n\nBased on these, give me personalized goal-setting advice or a strategy for the upcoming weeks. Be supportive and concise.`,
         config: {
           systemInstruction: "You are a top-tier academic strategist and coach. Provide high-impact, actionable, and encouraging advice for student goals.",
